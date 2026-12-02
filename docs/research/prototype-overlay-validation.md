@@ -148,6 +148,49 @@ real 0m0.405s
 
 ---
 
+## 5b. ⚠️ 素材缩放策略的实测踩坑（重要）
+
+### 现象
+
+用 `force_original_aspect_ratio=decrease` + `pad` 做 letterbox 适配，在 filter_complex 里**直接失败**：
+
+```
+[Parsed_pad_1 @ 0x762d01f900] Padded dimensions cannot be smaller than input dimensions.
+[Parsed_pad_1 @ 0x762d01f900] Failed to configure input pad on Parsed_pad_1
+[fc#0 @ ...] Error reinitializing filters!
+```
+
+### 根因
+
+素材 640×360（比例 1.778）缩到预留位 440×247（比例 1.781）时，`decrease` 会得到 **440×248**（比目标高 1 像素），`pad` 无法再缩小 → 直接报错。
+
+### 为什么难发现
+
+**同一条命令单独跑 `-frames:v 1` 却成功**（只解一帧不触发完整滤镜协商）：
+
+| 执行方式 | 结果 |
+|---|---|
+| `ffmpeg -i clip -vf "scale=...,pad=..." -frames:v 1 out.png` | ✅ 成功 |
+| 同样的 filter 放进 filter_complex 做 overlay | ❌ 报错 |
+
+「单帧能过、整片报错」—— 这类坑在开发时极易误判为环境问题。
+
+### 三种实测稳定的写法
+
+| 写法 | 命令 | 效果 | 风险 |
+|---|---|---|---|
+| **推荐** | `scale=-2:H,setsar=1,crop=W:H` | 保比例不裁主体，crop 掉多余像素 | 无（实测 192 帧，画面无变形无黑边） |
+| 精确拉伸 | `scale=W:H,setsar=1` | 填满但可能轻微变形 | 比例接近时几乎无感 |
+| 填满裁切 | `scale=W:H:force_original_aspect_ratio=increase,crop=W:H` | 填满，可能裁掉主体 | **有**（可能裁掉画面重点） |
+
+**推荐第一种**：`scale=-2:247,setsar=1,crop=440:247` 实测输出 192 帧，采样截图确认素材完整铺满预留位，无变形、无黑边。
+
+### 附带发现
+
+filter_complex 内部会自动插入隐式 scale 以适配输出格式，这会改变滤镜链的尺寸协商行为 —— **在 filter_complex 里写尺寸相关的滤镜组合时，必须实测，不能凭单命令的结果推断。**
+
+---
+
 ## 6. 环境事实（票据 7）
 
 ### ffmpeg / ffprobe
