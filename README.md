@@ -86,7 +86,7 @@
 |------|------|--------|
 | Qwen3-TTS | 配音 | Apache-2.0 ✅ |
 | ACE-Step | 音乐 | Apache-2.0 ✅ |
-| LTX-2 | 视频生成 | Apache-2.0 ✅ |
+| LTX-2 | 视频生成 | ⚠️ 社区许可，营收 ≥$10M 需付费授权 |
 | **FLUX.2 [klein] 4B** | 图像生成 | Apache-2.0 ✅ |
 | **FLUX.2 [klein] 9B** | 图像生成 | **FLUX Non-Commercial License** ❌ |
 | **FLUX.2 [dev]** | 图像生成 | **FLUX.2-dev Non-Commercial License** ❌ |
@@ -136,6 +136,7 @@ npx skills add anthropics/skills --skill skill-creator
 - [ ] **FFmpeg 构建属性**：确认是 LGPL 还是含 GPL 组件（`npx ffmpeg-skill doctor`）
 - [ ] **团队人数**：公司/团队 ≥4 人且为营利性质 → 需购买 Remotion Company License
 - [ ] **FLUX.2 版本**：只用 4B 系列，避开 9B / dev
+- [ ] **LTX-2 营收门槛**：营收 ≥$10M 须购买付费商用授权（GitHub 显示的 Apache-2.0 只是代码许可，权重是社区许可）
 - [ ] **保留声明**：MIT 与 Apache-2.0 都要求保留上游版权与许可声明
 - [ ] **数据流向**：video-use 的音频会传 ElevenLabs；确认素材隐私要求
 - [ ] **第三方素材**：字体、音效、图片、录屏、BGM 各自按原许可走，不随源码包提供
@@ -151,7 +152,8 @@ vedio_skills/
     ├── ffmpeg-skill-LICENSE.txt
     ├── agent-video-toolkit-LICENSE.txt
     ├── skill-creator-LICENSE.txt
-    └── remotion-LICENSE.md
+    ├── remotion-LICENSE.md
+    └── LTX-2-COMMUNITY-LICENSE.txt
 ```
 
 ## 一点判断

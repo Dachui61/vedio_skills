@@ -134,7 +134,7 @@
 |---|---|---|---|
 | Qwen3-TTS | 配音 | Apache-2.0 | ✅ |
 | ACE-Step | 音乐生成 | Apache-2.0 | ✅ |
-| LTX-2 | AI 视频生成 | Apache-2.0 | ✅ |
+| LTX-2 | AI 视频生成 | **LTX-2 Community License**（见下） | ⚠️ 有营收门槛 |
 | FLUX.2 [klein] 4B / 4B Base | 图像生成 | Apache-2.0 | ✅ |
 | FLUX.2 [klein] 9B / 9B Base | 图像生成 | FLUX Non-Commercial License | ❌ |
 | FLUX.2 [dev]（32B） | 图像生成 | FLUX.2-dev Non-Commercial License | ❌ |
@@ -142,6 +142,24 @@
 FLUX.2 推理仓库 `black-forest-labs/flux2` 本身是 Apache-2.0，但**模型权重许可另行规定**：4B 系列 Apache-2.0，9B 与 dev 使用非商业许可。商用成片务必选 4B 系列。
 
 另有走付费 API 的 ElevenLabs（配音）、Ideogram 4（图像），适用其各自服务条款。
+
+### ⚠️ LTX-2 的 GitHub SPDX 标识具有误导性
+
+`Lightricks/LTX-2` 仓库的 GitHub API 返回 `Apache-2.0`，但那只是仓库根目录 `LICENSE` 文件的识别结果。仓库实际包含**三份并列许可**：
+
+| 文件 | 实际内容 |
+|---|---|
+| `LICENSE` | Apache-2.0（推理代码） |
+| `LICENSE-2` | **LTX-2 Community License Agreement**（License date: January 5, 2026）——模型权重 |
+| `LICENSE-2_x` | 另一版本变体 |
+
+社区许可第 85-96 行原文：
+
+> provided however that Entities with annual revenues of at least **$10,000,000** (the "Commercial Entities") are required to obtain a paid commercial-use license in order to use LTX-2 and Derivatives of LTX-2 … Any commercial use of LTX-2 or Derivatives of LTX-2 by the Commercial Entities not in accordance with this Agreement and/or the Commercial Use Agreement is strictly prohibited and shall be deemed a material breach … plus **liquidated damages … equal to double the amount that would otherwise have been paid** by you for the relevant period of time.
+
+即：营收 ≥$10M 的主体必须购买付费商用授权；未授权使用构成实质违约，需支付双倍许可费作为违约金。
+
+注意区分：旧版 `Lightricks/LTX-Video` 仓库确为 Apache-2.0，不要与 LTX-2 混为一谈。
 
 ---
 
@@ -178,7 +196,7 @@ FLUX.2 推理仓库 `black-forest-labs/flux2` 本身是 Apache-2.0，但**模型
 | Ideogram 4 | 商业 API | 按 API 条款 |
 | Qwen3-TTS | Apache-2.0 | ✅ |
 | ACE-Step | Apache-2.0 | ✅ |
-| LTX-2 | Apache-2.0 | ✅ |
+| LTX-2 | LTX-2 Community License | ⚠️ 营收 ≥$10M 需付费商用授权（原文见 `licenses/LTX-2-COMMUNITY-LICENSE.txt`） |
 | FLUX.2 4B | Apache-2.0 | ✅ |
 | FLUX.2 9B / dev | Non-Commercial | ❌ 商用禁用 |
 
