@@ -4,7 +4,32 @@
 
 > 核验日期：2026-12-02。所有许可证结论均以 GitHub API 返回的 SPDX 字段、上游仓库 LICENSE 原文、以及官方许可页面为准。
 
-## 一句话结论
+---
+
+## 🚧 进行中：`asset-overlay` 技能库
+
+本仓库正在规划一个新技能：**自动拉取线上真实视频素材 → 授权合规校验 → FFmpeg 叠加到 motion-showreel 生成的动效画面之上**。
+
+wayfinder map 已于 2026-12-03 收敛，交付物是一份可直接交给实现阶段的规格文档：
+
+### → **[`docs/spec/SKILL-SPEC.md`](docs/spec/SKILL-SPEC.md)**
+
+| 章节 | 内容 |
+|---|---|
+| §2 | 总体架构：三层模型、产物链、**落盘顺序铁律**（检索→过滤→下载→落盘→门禁→渲染） |
+| §3 | 数据结构：`RESERVED` 预留位声明、素材 sidecar、`SOURCES.json` 汇总索引 |
+| §4 | CLI 命令模板：`search / pick / fetch / gate / overlay / label / report / pipeline` |
+| §5 | 素材来源适配器：Pixabay / Coverr / Commons-PD-CC0 白名单，**不爬网页**的硬边界 |
+| §6 | 授权与合规门禁：G1–G12 硬阻断 + `--force` 逃生舱（必须留痕） |
+| §7 | AIGC 标识落地：显式角标（起始画面）、隐式 metadata、受限类目 `--category` |
+| §8 | 合成实现：坐标换算、ffmpeg 命令模板、**踩坑清单** |
+| §11 | 验收标准：E1–E10 功能验收 + C1–C12 合规验收 |
+
+**关键结论**：技术路线已**端到端实测跑通**（真实底片 + 真实素材 → 成片，换素材重跑仅 0.4 秒）。调研与原型验证报告见 [`docs/research/`](docs/research/)；决策记录见 GitHub Issues [#1](https://github.com/Dachui61/vedio_skills/issues/1)。
+
+---
+
+## 5 个现成 Skill 的授权分析
 
 **4 个可以直接商用，1 个（Remotion）需要额外注意授权成本。**
 
@@ -147,6 +172,13 @@ npx skills add anthropics/skills --skill skill-creator
 vedio_skills/
 ├── README.md              # 本文件
 ├── LICENSES.md            # 各上游许可证来源与关键条款摘要
+├── GLOSSARY.md            # 术语表
+├── docs/
+│   ├── spec/SKILL-SPEC.md # asset-overlay 技能规格文档（wayfinder map 交付物）
+│   ├── research/          # 4 份调研与原型验证报告
+│   └── agents/            # GitHub tracker 规范
+├── skills/                # 实现阶段产物（规格已定，待实现）
+│   └── asset-overlay/
 └── licenses/              # 上游许可证原文副本（未修改）
     ├── video-use-LICENSE.txt
     ├── ffmpeg-skill-LICENSE.txt
